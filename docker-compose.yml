@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  postgres-system:
+    image: postgres:15-alpine
+    container_name: data-pi-postgres
+    environment:
+      POSTGRES_USER: pi_user
+      POSTGRES_PASSWORD: pi_password
+      POSTGRES_DB: pi_system
+    ports:
+      - "25432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    restart: unless-stopped
+
+volumes:
+  pgdata:
